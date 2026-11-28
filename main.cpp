@@ -1,5 +1,7 @@
 #include <iostream>
 using namespace std;
+#include <random>
+#include <ctime>
 
 // first make structs then
 //get row and col user then make arr
@@ -42,10 +44,11 @@ void creategame(Game &game){
     }
     cout << "enter number of mines: ";
     cin >> game.total_mines;
-    if (game.total_mines < 1 ||
-        game.total_mines >= game.rows * game.cols){
+    while (game.total_mines < 1 ||
+        game.total_mines >= game.rows * game.cols) {
         cout<< "invalid number " << endl;
-        return;
+        cout << "enter number of mines: ";
+        cin >> game.total_mines;
     }
     game.board = new Cell[game.rows * game.cols];// dynamic memory alloc
 
@@ -65,8 +68,6 @@ void creategame(Game &game){
 
     cout << "board created" << endl;
 }
-
-
 void display_board(const Game &game){
     cout << "\n";
 
@@ -79,6 +80,41 @@ void display_board(const Game &game){
         cout << endl;
     }
 }
+void place_mine(Game &game) {
+
+    mt19937 generator(time(0)); // generator is variable
+
+    uniform_int_distribution<int> randomrow(0,game.rows-1); // if 5 *5 then random wil be fro  0 - 4
+    uniform_int_distribution<int> randomcol(0,game.cols-1);
+
+    int placed = 0 ;
+    while (placed < game.total_mines) {
+
+        int row = randomrow(generator);
+        int col = randomcol(generator);
+
+        //2D SAI 1D
+        int index = row * game.cols + col;
+
+        if (game.board[index].has_mine == false) {
+
+            game.board[index].has_mine = true;
+            placed += 1;
+        }
+    }
+}
+bool is_mine(const Game &game, int row , int col) {
+
+    int index = row * game.cols + col;
+    return game.board[index].has_mine;
+    // because ahs_mine is also bool
+}
+
+
+
+
+
+
 
 int main(){
     Game game;
