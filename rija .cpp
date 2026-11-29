@@ -1,0 +1,61 @@
+#include <iostream>
+using namespace std;
+#include <random>
+#include <ctime>
+
+// first make structs then
+//get row and col user then make arr
+//bBUT DELETE THE ARRAY fisrt write main and del the arr
+
+struct Cell // aik cell
+{
+    bool has_mine;
+    bool is_revealed;
+    bool is_flagged;
+    int adj_mines; //how many
+};
+struct Game // game puri
+{
+    Cell *board; // basicaaly for every cell on the board  'cell' had info and rember board is arr but use dma
+
+    int rows;
+    int cols;
+    int total_mines;
+    int flags_placed;
+    int moves;
+
+    bool first_move;
+    bool game_over;
+    bool won;
+};
+void place_mine(Game &game) {
+
+    mt19937 generator(time(0)); // generator is variable
+
+    uniform_int_distribution<int> randomrow(0,game.rows-1); // if 5 *5 then random wil be fro  0 - 4
+    uniform_int_distribution<int> randomcol(0,game.cols-1);
+
+    int placed = 0 ;
+    while (placed < game.total_mines) {
+
+        int row = randomrow(generator);
+        int col = randomcol(generator);
+
+        //2D SAI 1D
+        int index = row * game.cols + col;
+
+        if (game.board[index].has_mine == false) {
+
+            game.board[index].has_mine = true;
+            placed += 1;
+        }
+    }
+}
+bool is_mine(const Game &game, int row , int col) {
+
+    int index = row * game.cols + col;
+    return game.board[index].has_mine;
+    // because ahs_mine is also bool
+}
+
+

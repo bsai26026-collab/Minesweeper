@@ -68,18 +68,7 @@ void creategame(Game &game){
 
     cout << "board created" << endl;
 }
-void display_board(const Game &game){
-    cout << "\n";
-
-    for (int r = 0; r < game.rows; r++){
-        for (int c = 0; c < game.cols; c++)
-        {
-            cout << "# ";
-        }
-
-        cout << endl;
-    }
-}
+void display_board(const Game &game);
 void place_mine(Game &game) {
 
     mt19937 generator(time(0)); // generator is variable
