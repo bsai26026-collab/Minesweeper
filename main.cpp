@@ -32,8 +32,8 @@ void creategame(Game &game);//rija
 void display_board(const Game &game);//fiza
 void place_mine(Game &game);//rija
 bool is_mine(const Game &game, int row , int col);//rija
-
-
+bool is_valid_position(const Game &game, int row,int col);//rija
+void calculate_numbers(Game &game);//rija
 
 
 

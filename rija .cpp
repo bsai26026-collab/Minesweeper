@@ -98,5 +98,45 @@ bool is_mine(const Game &game, int row , int col) {
     return game.board[index].has_mine;
     // because ahs_mine is also bool
 }
+bool is_valid_position(const Game &game, int row,int col) {
+    if (row <= 0 || row > game.rows
+        || col <= 0 || col > game.cols) {
+        return false;
+    }
+    return true;
+
+}
+void calculate_numbers(Game &game) {
+    int count = 0;
+    for (int row = 0 ; row < game.rows; row++){
+        for (int col = 0 ; col < game.cols; col++){
+
+            int index = row * game.cols + col;
+            if (game.board[index].has_mine){
+                continue;
+            }
+            for (int checkrow = -1 ; checkrow <= 1 ; checkrow++) {
+                for (int checkcol = -1 ; checkcol <= 1 ; checkcol++) {
+
+                    if (checkrow == 0 && checkcol == 0) {
+                        continue;  // if its YOU skip
+                    }
+                    int newrow = row + checkrow; // 4*5 board row = 1.col = 2 acha so index = 7  check row = 1 + -1 = 0
+                    int newcol = col + checkcol;// new col = 2 + 1 = 3 so checking (0,3) top right .
+                    //dr = -1 dc = 0 ; cell(3,4) new row ,new col = (2,4) which is directly above the the cell 0,0/ YOU
+                    if (is_valid_position(game,newrow,newcol)) {
+
+                        // now agian check for mine
+                        if (is_mine(game , newrow , newcol)) {
+                            count++;
+                        }
+                    }
+                }//cell check col end
+            }// cell check row end
+            // because after checking now moving to next cell
+            game.board[index].adj_mines = count;
+        }//col end
+    }//row end
+}
 
 
