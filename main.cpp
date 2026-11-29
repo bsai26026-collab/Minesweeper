@@ -36,9 +36,6 @@ bool is_valid_position(const Game &game, int row,int col);//rija
 void calculate_numbers(Game &game);//rija
 
 
-
-
-
 int main(){
     Game game;
 

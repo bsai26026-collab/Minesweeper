@@ -1,7 +1,5 @@
 #include <iostream>
 using namespace std;
-
-
 struct Cell // aik cell
 {
     bool has_mine;
@@ -23,18 +21,34 @@ struct Game // game puri
     bool game_over;
     bool won;
 };
-
-
-
-void display_board(const Game &game){
+void display_board(const Game &game)
+{
     cout << "\n";
+    for (int c = 0; c < game.cols; c++)          //for coloumns.
+    {
+            cout << c+1<<" ";
+    }
+    cout << endl;
 
-    for (int r = 0; r < game.rows; r++){
-        for (int c = 0; c < game.cols; c++)
-        {
-            cout << "# ";
+    for (int r = 0; r < game.rows; r++)         //for rows
+    {
+        cout << r+1<<" ";
+        for (int c = 0; c < game.cols; c++) {
+            int index = r*game.cols + c;
+            if (game.board[index].has_mine) {
+                cout<<"* ";
+            }
+            else if (!game.board[index].is_revealed) {
+                cout<<"# ";
+            }
+            else if (game.board[index].is_flagged) {
+                cout<<"F ";
+            }
+            else {
+                cout<<game.board[index].adj_mines<<" ";
+            }
         }
-
         cout << endl;
     }
+
 }
