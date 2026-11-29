@@ -1,7 +1,6 @@
 #include <iostream>
 using namespace std;
-#include <random>
-#include <ctime>
+
 
 struct Cell // aik cell
 {
