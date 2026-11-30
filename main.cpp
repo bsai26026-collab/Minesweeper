@@ -36,7 +36,6 @@ void calculate_numbers(Game &game);//rija
 //fiza
 void display_board(const Game &game);
 void display_status(const Game &game);
-bool is_valid_position(const Game &game, int row , int col);
 void flag_cell(Game &game, int row , int col);
 
 

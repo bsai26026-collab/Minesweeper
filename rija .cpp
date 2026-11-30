@@ -138,5 +138,3 @@ void calculate_numbers(Game &game) {
         }//col end
     }//row end
 }
-
-

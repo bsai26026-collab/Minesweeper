@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 using namespace std;
 struct Cell // aik cell
 {
@@ -92,4 +93,47 @@ void flag_cell(Game &game, int row, int col) {
         cout<<"Flag placed successfully"<<endl;
     }
     game.moves++;
+}
+bool load_test_layout(Game &game , const char *filename) {
+    FILE *file = fopen(filename, "r");
+    if (file == NULL) {
+        cout<<"Can not open the test layout file"<<endl;
+        return false;
+    }
+    int rows , cols ,  mines;
+    if(fscanf(file, "%d %d %d", &rows, &cols , &mines)!=3) {
+        cout<<"Invalid file format"<<endl;
+        return false;
+    }
+    if (rows != game.rows || cols != game.cols || mines != game.total_mines) {
+        cout<<"layout dimensions or mine count do not match"<<endl;
+        fclose(file);
+        return false;
+    }
+    for (int i = 0; i < game.rows * game.cols; i++) {
+        game.board[i].has_mine = false;
+    }
+    for (int i = 0; i < mines; i++) {
+        int row , col;
+        if (fscanf(file, "%d %d", &row, &col)!=2) {
+            cout<<"Missing mine coordinates."<<endl;
+            fclose(file);
+            return false;
+        }
+        if (row < 0 || row >= game.rows || col < 0 || col >= game.cols) {
+            cout<<"Invalid mine coordinates."<<endl;
+            fclose(file);
+            return false;
+        }
+        int index = row * game.cols + col;
+        if (game.board[index].has_mine) {
+            cout<<"Duplicate mine position."<<endl;
+            fclose(file);
+            return false;
+        }
+        game.board[index].has_mine = true;
+    }
+    fclose(file);
+    cout<<"Test layout loaded successfully."<<endl;
+    return true;
 }
