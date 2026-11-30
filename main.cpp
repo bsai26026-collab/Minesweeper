@@ -29,11 +29,15 @@ struct Game // game puri
     bool won;
 };
 void creategame(Game &game);//rija
-void display_board(const Game &game);//fiza
 void place_mine(Game &game);//rija
 bool is_mine(const Game &game, int row , int col);//rija
 bool is_valid_position(const Game &game, int row,int col);//rija
 void calculate_numbers(Game &game);//rija
+//fiza
+void display_board(const Game &game);
+void display_status(const Game &game);
+bool is_valid_position(const Game &game, int row , int col);
+void flag_cell(Game &game, int row , int col);
 
 
 int main(){

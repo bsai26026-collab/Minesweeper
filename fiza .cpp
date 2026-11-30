@@ -52,3 +52,44 @@ void display_board(const Game &game)
     }
 
 }
+void display_status(const Game &game) {
+    cout<<"/n-----------------------"<<endl;
+    cout<<"Mines left: "<<game.total_mines - game.flags_placed<<endl;
+    cout<<"Moves: "<<game.moves<<endl;
+    cout<<"-----------------------"<<endl;
+}
+bool is_valid_position(const Game &game, int row, int col) {
+    //to check if it is within board.
+    if (row >= 0 && row < game.rows && col >= 0 && col < game.cols) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+void flag_cell(Game &game, int row, int col) {
+ //checking validation of the position
+    if (!is_valid_position(game,row, col)) {
+        cout<<"invalid position"<<endl;
+        return;
+    }
+    int index = row * game.cols + col;
+    if (game.board[index].is_revealed) {
+        cout<<"This cell is already revealed"<<endl;
+        return;
+    }
+    if (game.board[index].is_flagged) {
+        game.board[index].is_flagged = false;
+        game.flags_placed--;
+        cout<<"Flag removed successsfully"<<endl;
+    }
+    else {
+        if (game.flags_placed >= game.total_mines) {
+            cout<<"You can not place more flags"<<endl;
+        }
+        game.board[index].is_flagged = true;
+        game.flags_placed++;
+        cout<<"Flag placed successfully"<<endl;
+    }
+    game.moves++;
+}
