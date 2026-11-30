@@ -99,15 +99,15 @@ bool is_mine(const Game &game, int row , int col) {
     // because ahs_mine is also bool
 }
 bool is_valid_position(const Game &game, int row,int col) {
-    if (row <= 0 || row > game.rows
-        || col <= 0 || col > game.cols) {
+    if (row < 0 || row >= game.rows
+        || col < 0 || col >= game.cols) {
         return false;
     }
     return true;
 
 }
 void calculate_numbers(Game &game) {
-    int count = 0;
+    // cant do count = 0 because the count will carry to next cell.
     for (int row = 0 ; row < game.rows; row++){
         for (int col = 0 ; col < game.cols; col++){
 
@@ -115,6 +115,7 @@ void calculate_numbers(Game &game) {
             if (game.board[index].has_mine){
                 continue;
             }
+            int count = 0;
             for (int checkrow = -1 ; checkrow <= 1 ; checkrow++) {
                 for (int checkcol = -1 ; checkcol <= 1 ; checkcol++) {
 
@@ -137,6 +138,78 @@ void calculate_numbers(Game &game) {
             game.board[index].adj_mines = count;
         }//col end
     }//row end
+}
+void first_move_safety(Game &game, int row, int col) {
+
+    if (game.first_move == false) {
+        return ;
+    }
+    if (is_mine(game, row, col) == false) {
+        game.first_move = false;
+        return;
+    }
+
+    for (int i =0; i < game.rows; i++) {
+        bool movemine = false;
+
+        for (int j = 0; j < game.cols; j++) {
+
+            int putting_mine_in_next_free_space = i * game.cols + j;
+
+            if (game.board[putting_mine_in_next_free_space].has_mine == false) {
+
+                int first_move_index = row * game.cols + col;
+
+                game.board[first_move_index].has_mine = false;
+
+                game.board[putting_mine_in_next_free_space].has_mine = true;
+
+                movemine = true;
+                break;
+            }
+        }// col loop end
+        if (movemine) { // 0 row kai sare col check karke then do next row
+            break;
+        }
+    }//row loop end
+    calculate_numbers(game);
+    game.first_move = false;
+
+}
+void reveal_cell(Game &game, int row, int col) {
+    if (game.game_over) {
+        return;
+    }
+    if (!is_valid_position(game,row,col)) {
+        cout <<" it is not a valid position" << endl;
+        return;
+    }
+    int index = row * game.cols + col;
+
+    if (game.board[index].is_flagged) {
+        cout<<" this cell is flagged"<<endl;
+        return;
+    }
+    if (game.board[index].is_revealed) {
+        cout << "this cell is already revealed "<<endl;
+        return;
+    }
+
+    game.moves ++ ;
+
+    if (is_mine(game,row,col)) {
+
+        game.board[index].is_revealed = true;
+        game.game_over = true;
+        game.won = false;
+
+        cout <<"you hit a mine. GAME OVER!"<<endl;
+        return;
+    }
+
+    game.board[index].is_revealed = true;
+    cout << " cell revealed" << endl;
+
 }
 
 
