@@ -1,5 +1,7 @@
 #include <iostream>
 #include <fstream>
+#include <cstdio>
+#include <fstring>
 using namespace std;
 struct Cell // aik cell
 {
@@ -96,27 +98,23 @@ void flag_cell(Game &game, int row, int col) {
 }
 bool load_test_layout(Game &game , const char *filename) {
     FILE *file = fopen(filename, "r");
-    if (file == NULL) {
+    if (file == nullptr) {
         cout<<"Can not open the test layout file"<<endl;
-        return false;
-    }
-    int rows , cols ,  mines;
-    if(fscanf(file, "%d %d %d", &rows, &cols , &mines)!=3) {
-        cout<<"Invalid file format"<<endl;
-        return false;
-    }
-    if (rows != game.rows || cols != game.cols || mines != game.total_mines) {
-        cout<<"layout dimensions or mine count do not match"<<endl;
-        fclose(file);
         return false;
     }
     for (int i = 0; i < game.rows * game.cols; i++) {
         game.board[i].has_mine = false;
-    }
-    for (int i = 0; i < mines; i++) {
-        int row , col;
-        if (fscanf(file, "%d %d", &row, &col)!=2) {
-            cout<<"Missing mine coordinates."<<endl;
+    }//to clear previous mine positions
+
+    int rows , cols ;
+    int count = 0;
+    while (true) {
+        int result = fscanf(file, "%d %d ", &rows, &cols) ;
+        if (result == EOF) {
+            break;
+        }
+        if (result != 2 ) {
+            cout<<"Invalid layout file format."<<endl;
             fclose(file);
             return false;
         }
@@ -124,16 +122,91 @@ bool load_test_layout(Game &game , const char *filename) {
             cout<<"Invalid mine coordinates."<<endl;
             fclose(file);
             return false;
-        }
+        }//Checking coordinates.
         int index = row * game.cols + col;
         if (game.board[index].has_mine) {
             cout<<"Duplicate mine position."<<endl;
             fclose(file);
             return false;
-        }
+        }//checking duplicate.
         game.board[index].has_mine = true;
+        count++;
+        if (count>=game.total_mines) {
+            cout<<"too many mines in layout file."<<endl;
+            fclose(file);
+            return false;
+        }
     }
     fclose(file);
+    if (count != game.total_mines) {
+        cout<<"Incorrect number of mines in file."<<endl;
+        return false;
+    }
+    calculate_numbers(game);   //for recalculating neighbor mines
     cout<<"Test layout loaded successfully."<<endl;
     return true;
+}
+bool get_player_command(char &command, int row, int col) {
+    string input;
+    char extra;
+    cout<<"ENTER COMMAND: "<<endl;
+    if (!getline(cin >> ws, input)) {
+        return false;
+    }
+    int result = sscanf(input.c_str(), "%c %d %d %c", &command, &extra, &row ,&extra);
+    // to check command format
+    if (result == 1 && command == 'q') {
+        return true;
+    }// Quit command.
+    if (result == 3 && (command == 'r' || command == 'f')) {
+        return true;
+    }//Revael or flag command.
+    cout<<"Invalid command. TRY 'r' To reveal , 'f' To flag or 'q' To quit."<<endl;
+    command = '?';
+    return true;
+}
+void play_game(Game &game) {
+    int row, col;
+    char command;
+    while (!game.game_over) {
+        display_board(game);
+        display_status(game);
+        if (!get_player_command(command, row, col)) {
+            cout<<"input ends ..... exiting game."<<endl;
+            break;
+        }
+        if (command == 'q') {
+            cout<<"THANKS FOR PLAYING."<<endl;
+            break;
+        } //quiting
+        if (command == '?') {
+            continue;
+        } //invalid command.
+        if (row < 0 || row >= game.rows || col < 0 || col >= game.cols) {
+            cout<<"Invalid Coordinates."<<endl;
+            continue;
+        } //validate coordinates.
+        int index = row * game.cols + col;
+        if (command == 'r') {
+            if (game.board[index].is_flagged) {
+                cout<<"Remove the flag before revealing the cell."<<endl;
+                continue;
+            }
+            reveal_cell(game, row, col);
+            game.moves++;
+        }  //reveal commands,
+        else if (command == 'f') {
+            if (game.board[index].is_revealed) {
+                cout<<"CAN NOT FLAG A REVEALED CELL."<<endl;
+                continue;
+            }
+            flag_cell(game, row, col);
+            game.moves++;
+        }   //flag commands...
+    }
+    if (game.game_over) {
+        display_board(game,true);
+        cout<<"GAME OVER"<<endl;
+    }//final board after loss.
+    display_status(game);
 }
