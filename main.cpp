@@ -40,6 +40,7 @@ void flag_cell(Game &game, int row , int col);
 bool load_test_layout(Game &game , const char *filename);
 bool get_player_command(char &command, int row, int col);
 void play_game(Game &game);
+void reveal_cell(Game &game, int row, int col);
 
 
 //if (game.first_move)
