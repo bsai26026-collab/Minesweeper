@@ -116,7 +116,7 @@ void calculate_numbers(Game &game) {
         }//col end
     }//row end
 }
-void first_move_safety(Game game, int row, int col) {
+void first_move_safety(Game &game, int row, int col) {
 
     if (game.first_move == false) {
         return ;
