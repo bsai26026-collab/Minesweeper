@@ -96,7 +96,7 @@ void flag_cell(Game &game, int row, int col) {
     }
     game.moves++;
 }
-bool load_test_layout(Game &game , const char *filename) {
+bool load_test_layout(Game &game , const char *filename, int row,int col) {
     FILE *file = fopen(filename, "r");
     if (file == nullptr) {
         cout<<"Can not open the test layout file"<<endl;
