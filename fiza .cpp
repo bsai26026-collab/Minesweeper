@@ -3,27 +3,6 @@
 #include <cstdio>
 #include <fstring>
 using namespace std;
-struct Cell // aik cell
-{
-    bool has_mine;
-    bool is_revealed;
-    bool is_flagged;
-    int adj_mines; //how many
-};
-struct Game // game puri
-{
-    Cell *board; // basicaaly for every cell on the board  'cell' had info and rember board is arr but use dma
-
-    int rows;
-    int cols;
-    int total_mines;
-    int flags_placed;
-    int moves;
-
-    bool first_move;
-    bool game_over;
-    bool won;
-};
 void display_board(const Game &game)
 {
     cout << "\n";
@@ -61,15 +40,6 @@ void display_status(const Game &game) {
     cout<<"Moves: "<<game.moves<<endl;
     cout<<"-----------------------"<<endl;
 }
-bool is_valid_position(const Game &game, int row, int col) {
-    //to check if it is within board.
-    if (row >= 0 && row < game.rows && col >= 0 && col < game.cols) {
-        return true;
-    }
-    else {
-        return false;
-    }
-}
 void flag_cell(Game &game, int row, int col) {
  //checking validation of the position
     if (!is_valid_position(game,row, col)) {
@@ -106,10 +76,10 @@ bool load_test_layout(Game &game , const char *filename, int row,int col) {
         game.board[i].has_mine = false;
     }//to clear previous mine positions
 
-    int rows , cols ;
+    int row , col ;
     int count = 0;
     while (true) {
-        int result = fscanf(file, "%d %d ", &rows, &cols) ;
+        int result = fscanf(file, "%d %d ", &row, &col) ;
         if (result == EOF) {
             break;
         }
