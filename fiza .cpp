@@ -21,17 +21,20 @@ void display_board(const Game &game, bool show_mines)
         cout << r+1<<" ";
         for (int c = 0; c < game.cols; c++) {
             int index = r*game.cols + c;
-            if (game.board[index].has_mine) {
-                cout<<"* ";
+            if (show_mines && game.board[index].has_mine){
+                cout << "* ";
             }
-            else if (!game.board[index].is_revealed) {
-                cout<<"# ";
+            else if (game.board[index].is_flagged){
+                cout << "F ";
             }
-            else if (game.board[index].is_flagged) {
-                cout<<"F ";
+            else if (!game.board[index].is_revealed){
+                cout << "# ";
             }
-            else {
-                cout<<game.board[index].adj_mines<<" ";
+            else if (game.board[index].has_mine){
+                cout << "* ";
+            }
+            else{
+                cout << game.board[index].adj_mines << " ";
             }
         }
         cout << endl;
@@ -39,7 +42,7 @@ void display_board(const Game &game, bool show_mines)
 
 }
 void display_status(const Game &game) {
-    cout<<"/n-----------------------"<<endl;
+    cout<<"\n-----------------------"<<endl;
     cout<<"Mines left: "<<game.total_mines - game.flags_placed<<endl;
     cout<<"Moves: "<<game.moves<<endl;
     cout<<"-----------------------"<<endl;
@@ -107,7 +110,7 @@ bool load_test_layout(Game &game , const char *filename) {
         }//checking duplicate.
         game.board[index].has_mine = true;
         count++;
-        if (count>=game.total_mines) {
+        if (count > game.total_mines) {
             cout<<"too many mines in layout file."<<endl;
             fclose(file);
             return false;
