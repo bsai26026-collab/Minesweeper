@@ -183,9 +183,20 @@ void reveal_cell(Game &game, int row, int col) {
         cout <<"you hit a mine. GAME OVER!"<<endl;
         return;
     }
-
     game.board[index].is_revealed = true;
     cout << " cell revealed" << endl;
+
+    // check for win: every non-mine cell revealed
+    int revealed = 0;
+    for (int i = 0; i < game.rows * game.cols; i++) {
+        if (game.board[i].is_revealed && !game.board[i].has_mine)
+            revealed++;
+    }
+    if (revealed == game.rows * game.cols - game.total_mines) {
+        game.won = true;
+        game.game_over = true;
+        cout << "YOU WIN!" << endl;
+    }
 
 }
 

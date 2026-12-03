@@ -5,7 +5,7 @@ using namespace std;
 int main(){
     Game game{};
 
-    // Step 1: Create board and initialize game
+    // Sep 1: Create board and initialize game
     creategame(game);
 
     if (game.board == nullptr)
