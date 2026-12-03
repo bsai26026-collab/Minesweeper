@@ -116,6 +116,43 @@ void calculate_numbers(Game &game) {
         }//col end
     }//row end
 }
+void first_move_safety(Game game, int row, int col) {
+
+    if (game.first_move == false) {
+        return ;
+    }
+    if (is_mine(game, row, col) == false) {
+        game.first_move = false;
+        return;
+    }
+
+    for (int i =0; i < game.rows; i++) {
+        bool movemine = false;
+
+        for (int j = 0; j < game.cols; j++) {
+
+            int putting_mine_in_next_free_space = i * game.cols + j;
+
+            if (game.board[putting_mine_in_next_free_space].has_mine == false) {
+
+                int first_move_index = row * game.cols + col;
+
+                game.board[first_move_index].has_mine = false;
+
+                game.board[putting_mine_in_next_free_space].has_mine = true;
+
+                movemine = true;
+                break;
+            }
+        }// col loop end
+        if (movemine) { // 0 row kai sare col check karke then do next row
+            break;
+        }
+    }//row loop end
+    calculate_numbers(game);
+    game.first_move = false;
+
+}
 void reveal_cell(Game &game, int row, int col) {
     if (game.game_over) {
         return;

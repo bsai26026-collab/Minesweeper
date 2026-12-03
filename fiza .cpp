@@ -1,9 +1,13 @@
 #include <iostream>
 #include <fstream>
 #include <cstdio>
-#include <fstring>
+#include <string>
+#include <sstream>
 using namespace std;
-void display_board(const Game &game)
+#include "minesweeper.h"
+
+
+void display_board(const Game &game, bool show_mines)
 {
     cout << "\n";
     for (int c = 0; c < game.cols; c++)          //for coloumns.
@@ -59,6 +63,7 @@ void flag_cell(Game &game, int row, int col) {
     else {
         if (game.flags_placed >= game.total_mines) {
             cout<<"You can not place more flags"<<endl;
+            return;
         }
         game.board[index].is_flagged = true;
         game.flags_placed++;
@@ -66,7 +71,8 @@ void flag_cell(Game &game, int row, int col) {
     }
     game.moves++;
 }
-bool load_test_layout(Game &game , const char *filename, int row,int col) {
+bool load_test_layout(Game &game , const char *filename) {
+
     FILE *file = fopen(filename, "r");
     if (file == nullptr) {
         cout<<"Can not open the test layout file"<<endl;
@@ -116,22 +122,43 @@ bool load_test_layout(Game &game , const char *filename, int row,int col) {
     cout<<"Test layout loaded successfully."<<endl;
     return true;
 }
-bool get_player_command(char &command, int row, int col) {
+bool get_player_command(char &command, int &row, int &col)
+{
     string input;
-    char extra;
-    cout<<"ENTER COMMAND: "<<endl;
-    if (!getline(cin >> ws, input)) {
+
+    cout << "ENTER COMMAND: ";
+
+    if (!getline(cin >> ws, input))
         return false;
+
+    stringstream ss(input);
+
+    ss >> command;
+
+    if (command == 'q')
+    {
+        string extra;
+        if (ss >> extra)
+            command = '?';
+        return true;
     }
-    int result = sscanf(input.c_str(), "%c %d %d %c", &command, &extra, &row ,&extra);
-    // to check command format
-    if (result == 1 && command == 'q') {
-        return true;
-    }// Quit command.
-    if (result == 3 && (command == 'r' || command == 'f')) {
-        return true;
-    }//Revael or flag command.
-    cout<<"Invalid command. TRY 'r' To reveal , 'f' To flag or 'q' To quit."<<endl;
+
+    if (command == 'r' || command == 'f')
+    {
+        string extra;
+
+        if (ss >> row >> col && !(ss >> extra))
+        {
+            // Convert player's 1-based coordinates to 0-based indexes.
+            row--;
+            col--;
+            return true;
+        }
+    }
+
+    cout << "Invalid command. Use r row col, f row col, or q."
+         << endl;
+
     command = '?';
     return true;
 }
@@ -158,25 +185,19 @@ void play_game(Game &game) {
         } //validate coordinates.
         int index = row * game.cols + col;
         if (command == 'r') {
-            if (game.board[index].is_flagged) {
-                cout<<"Remove the flag before revealing the cell."<<endl;
-                continue;
+            if (game.first_move) {
+                first_move_safety(game, row, col);
             }
             reveal_cell(game, row, col);
-            game.moves++;
-        }  //reveal commands,
-        else if (command == 'f') {
-            if (game.board[index].is_revealed) {
-                cout<<"CAN NOT FLAG A REVEALED CELL."<<endl;
-                continue;
-            }
-            flag_cell(game, row, col);
-            game.moves++;
-        }   //flag commands...
+            //reveal commands,
+        }
+        else if (command == 'f'){
+            flag_cell(game, row, col);//flag commands...
+        }
     }
     if (game.game_over) {
         display_board(game,true);
         cout<<"GAME OVER"<<endl;
     }//final board after loss.
-    display_status(game);
+
 }
