@@ -199,8 +199,13 @@ void play_game(Game &game) {
         }
     }
     if (game.game_over) {
-        display_board(game,true);
-        cout<<"GAME OVER"<<endl;
-    }//final board after loss.
+        display_board(game, true);
+    }
+    if (game.won) {
+        cout << "CONGRATULATIONS, YOU WON!" << endl;
+    }
+    else{
+        cout << "GAME OVER" << endl;
+    }
 
 }
