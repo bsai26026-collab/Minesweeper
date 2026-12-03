@@ -5,4 +5,5 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(untitled2 main.cpp
         "fiza .cpp"
-        "rija .cpp")
+        "rija .cpp"
+        minesweeper.h)

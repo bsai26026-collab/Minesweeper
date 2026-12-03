@@ -2,32 +2,12 @@
 using namespace std;
 #include <random>
 #include <ctime>
+#include "minesweeper.h"
 
 // first make structs then
 //get row and col user then make arr
 //bBUT DELETE THE ARRAY fisrt write main and del the arr
 
-struct Cell // aik cell
-{
-    bool has_mine;
-    bool is_revealed;
-    bool is_flagged;
-    int adj_mines; //how many
-};
-struct Game // game puri
-{
-    Cell *board; // basicaaly for every cell on the board  'cell' had info and rember board is arr but use dma
-
-    int rows;
-    int cols;
-    int total_mines;
-    int flags_placed;
-    int moves;
-
-    bool first_move;
-    bool game_over;
-    bool won;
-};
 
 void creategame(Game &game){
     cout << "entr number of rows (2-30): ";
@@ -98,16 +78,13 @@ bool is_mine(const Game &game, int row , int col) {
     return game.board[index].has_mine;
     // because ahs_mine is also bool
 }
-bool is_valid_position(const Game &game, int row,int col) {
-    if (row <= 0 || row > game.rows
-        || col <= 0 || col > game.cols) {
-        return false;
-    }
-    return true;
-
+bool is_valid_position(const Game &game, int row, int col)
+{
+    return row >= 0 && row < game.rows &&
+           col >= 0 && col < game.cols;
 }
 void calculate_numbers(Game &game) {
-    int count = 0;
+
     for (int row = 0 ; row < game.rows; row++){
         for (int col = 0 ; col < game.cols; col++){
 
@@ -115,6 +92,7 @@ void calculate_numbers(Game &game) {
             if (game.board[index].has_mine){
                 continue;
             }
+            int count = 0;
             for (int checkrow = -1 ; checkrow <= 1 ; checkrow++) {
                 for (int checkcol = -1 ; checkcol <= 1 ; checkcol++) {
 
