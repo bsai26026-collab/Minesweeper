@@ -138,5 +138,39 @@ void calculate_numbers(Game &game) {
         }//col end
     }//row end
 }
+void reveal_cell(Game &game, int row, int col) {
+    if (game.game_over) {
+        return;
+    }
+    if (!is_valid_position(game,row,col)) {
+        cout <<" it is not a valid position" << endl;
+        return;
+    }
+    int index = row * game.cols + col;
 
+    if (game.board[index].is_flagged) {
+        cout<<" this cell is flagged"<<endl;
+        return;
+    }
+    if (game.board[index].is_revealed) {
+        cout << "this cell is already revealed "<<endl;
+        return;
+    }
+
+    game.moves ++ ;
+
+    if (is_mine(game,row,col)) {
+
+        game.board[index].is_revealed = true;
+        game.game_over = true;
+        game.won = false;
+
+        cout <<"you hit a mine. GAME OVER!"<<endl;
+        return;
+    }
+
+    game.board[index].is_revealed = true;
+    cout << " cell revealed" << endl;
+
+}
 

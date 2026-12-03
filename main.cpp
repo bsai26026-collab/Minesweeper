@@ -41,6 +41,15 @@ bool load_test_layout(Game &game , const char *filename);
 bool get_player_command(char &command, int row, int col);
 void play_game(Game &game);
 
+
+//if (game.first_move)
+//{
+  //  first_move_safety(game, row, col);
+//}
+
+//reveal_cell(game, row, col);
+
+
 int main(){
     Game game;
 
