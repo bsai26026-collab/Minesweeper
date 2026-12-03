@@ -76,10 +76,10 @@ bool load_test_layout(Game &game , const char *filename, int row,int col) {
         game.board[i].has_mine = false;
     }//to clear previous mine positions
 
-    int row , col ;
+    int rows , cols ;
     int count = 0;
     while (true) {
-        int result = fscanf(file, "%d %d ", &row, &col) ;
+        int result = fscanf(file, "%d %d ", &rows, &cols) ;
         if (result == EOF) {
             break;
         }
@@ -88,12 +88,12 @@ bool load_test_layout(Game &game , const char *filename, int row,int col) {
             fclose(file);
             return false;
         }
-        if (row < 0 || row >= game.rows || col < 0 || col >= game.cols) {
+        if (rows < 0 || rows >= game.rows || cols < 0 || cols >= game.cols) {
             cout<<"Invalid mine coordinates."<<endl;
             fclose(file);
             return false;
         }//Checking coordinates.
-        int index = row * game.cols + col;
+        int index = rows * game.cols + cols;
         if (game.board[index].has_mine) {
             cout<<"Duplicate mine position."<<endl;
             fclose(file);
