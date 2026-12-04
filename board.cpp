@@ -54,8 +54,7 @@ void place_mine(Game &game) {
     mt19937 generator(time(0)); // generator is variable
 
     uniform_int_distribution<int> randomrow(0,game.rows-1); // if 5 *5 then random wil be fro  0 - 4
-    uniform_int_distribution<int> randomcol(0,game.cols-1);
-
+    uniform_int_distribution<int> randomcol(0,game.cols-1);//(<int> templete)generates random int within an enclosive range() where every integer had equal prob of being chosem
     int placed = 0 ;
     while (placed < game.total_mines) {
 

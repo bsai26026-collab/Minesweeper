@@ -12,7 +12,8 @@ void display_board(const Game &game, bool show_mines)
     cout << "\n";
     for (int c = 0; c < game.cols; c++)          //for coloumns.
     {
-            cout << c+1<<" ";
+        cout << " ";
+        cout << c+1<<" ";
     }
     cout << endl;
 
