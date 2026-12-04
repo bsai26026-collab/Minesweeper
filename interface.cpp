@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <string>
 #include <sstream>
+# include <iomanip>
 using namespace std;
 #include "minesweeper.h"
 
@@ -10,35 +11,35 @@ using namespace std;
 void display_board(const Game &game, bool show_mines)
 {
     cout << "\n";
+    cout << setw(4)<<" ";
     for (int c = 0; c < game.cols; c++)          //for coloumns.
     {
-        cout << " ";
-        cout << c+1<<" ";
+        cout << setw(4)<< c+1;
     }
     cout << endl;
 
     for (int r = 0; r < game.rows; r++)         //for rows
     {
-        cout << r+1<<" ";
+        cout <<setw(4)<< r+1<<" ";
         for (int c = 0; c < game.cols; c++) {
             int index = r*game.cols + c;
             if (show_mines && game.board[index].has_mine){
-                cout << "* ";
+                cout <<setw(4)<< "* ";
             }
             else if (game.board[index].is_flagged){
-                cout << "F ";
+                cout <<setw(4)<< "F ";
             }
             else if (!game.board[index].is_revealed){
-                cout << "# ";
+                cout <<setw(4)<< "# ";
             }
             else if (game.board[index].has_mine){
-                cout << "* ";
+                cout <<setw(4)<< "* ";
             }
             else{
-                cout << game.board[index].adj_mines << " ";
+                cout <<setw(4)<< game.board[index].adj_mines << " ";
             }
         }
-        cout << endl;
+        cout <<setw(4)<< endl;
     }
 
 }
