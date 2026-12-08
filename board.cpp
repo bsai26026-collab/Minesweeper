@@ -198,4 +198,53 @@ void reveal_cell(Game &game, int row, int col) {
     }
 
 }
+// phase 2
+void flood_fill(Game &game, int row, int col) {
+    if (!(is_valid_position(game,row,col))) {
+        return;
+    }
+    int index = row * game.cols + col;
+
+    if (game.board[index].is_revealed) {
+        return;
+    }
+    if (game.board[index].has_mine) {
+        return;
+    }
+    if (game.board[index].is_flagged) {
+        return;
+    }
+    game.board[index].is_revealed = true; // mein already reavel cell moves ++ hence only change struct
+    if (game.board[index].adj_mines > 0 ) {
+        return;
+    }
+    for (int checkrow = -1 ; checkrow <= 1 ; checkrow++) {
+        for (int checkcol = -1 ; checkcol <= 1 ; checkcol++) {
+            if (checkrow == 0 && checkcol == 0) {
+                        continue;  // if its YOU skip
+            }
+            int newrow = row + checkrow; // 4*5 board row = 1.col = 2 acha so index = 7  check row = 1 + -1 = 0
+            int newcol = col + checkcol;// new col = 2 + 1 = 3 so checking (0,3) top right .
+                    //dr = -1 dc = 0 ; cell(3,4) new row ,new col = (2,4) which is directly above the the cell 0,0/ YOU
+            flood_fill(game,newrow,newcol);
+            }
+        }//cell check col end
+    }// cell check row end
+}
+
+void check_win(Game &game) {
+    for (int row = 0 ; row < game.rows; row++) {
+        for (int col = 0 ; col < game.cols; col++) {
+            int index = row * game.cols + col;
+            if (game.board[index].has_mine == false) {
+                if (board[row][col].is_revealed == false) {
+                    return;
+                }
+            }
+        }
+    }
+    game.won = true;
+    game.game_over = true;
+}
+
 
