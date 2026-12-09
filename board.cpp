@@ -227,17 +227,17 @@ void flood_fill(Game &game, int row, int col) {
             int newcol = col + checkcol;// new col = 2 + 1 = 3 so checking (0,3) top right .
                     //dr = -1 dc = 0 ; cell(3,4) new row ,new col = (2,4) which is directly above the the cell 0,0/ YOU
             flood_fill(game,newrow,newcol);
-            }
         }//cell check col end
     }// cell check row end
 }
+
 
 void check_win(Game &game) {
     for (int row = 0 ; row < game.rows; row++) {
         for (int col = 0 ; col < game.cols; col++) {
             int index = row * game.cols + col;
             if (game.board[index].has_mine == false) {
-                if (board[row][col].is_revealed == false) {
+                if (game.board[index].is_revealed == false) {
                     return;
                 }
             }

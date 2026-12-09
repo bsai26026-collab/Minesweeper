@@ -2,7 +2,7 @@
 #include "minesweeper.h"
 using namespace std;
 
-int q1_main(){
+int main(){
     Game game{};
 
     // Sep 1: Create board and initialize game
