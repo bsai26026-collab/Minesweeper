@@ -33,6 +33,8 @@ bool is_valid_position(const Game &game, int row, int col);
 void calculate_numbers(Game &game);
 void reveal_cell(Game &game, int row, int col);
 void first_move_safety(Game &game, int row, int col);
+void flood_fill(Game &game, int row, int col);
+void check_win(Game &game);
 
 // Partner's functions (interface.cpp)
 void display_board(const Game &game, bool show_mines = false);
