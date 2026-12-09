@@ -248,3 +248,4 @@ void check_win(Game &game) {
 }
 
 // lets start with hint system
+// dleteing all unneccary files
