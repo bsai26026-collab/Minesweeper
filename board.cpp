@@ -230,8 +230,6 @@ void flood_fill(Game &game, int row, int col) {
         }//cell check col end
     }// cell check row end
 }
-
-
 void check_win(Game &game) {
     for (int row = 0 ; row < game.rows; row++) {
         for (int col = 0 ; col < game.cols; col++) {
@@ -247,5 +245,96 @@ void check_win(Game &game) {
     game.game_over = true;
 }
 
-// lets start with hint system
-// dleteing all unneccary files
+/*hint sytem  first agar a cell says 2 and if 2 neigbour are flagged
+ * then other must be safe so open them
+ * v.imp agar mine then have to do game over
+ * 2: agra a cell says 1 and then it points to only 1 neigbour
+ * tou obvi that cell has mine so suggest that
+ * chech flag count and hidden/ unflag count
+ * all = neigh - flagg count
+ * if all = 0 safe
+ * if all = unflag count suggest mine
+
+*/
+void give_hint(const Game &game) {
+    bool hint_found = false;
+    for (int row = 0 ; row < game.rows; row++) {
+        for (int col = 0 ; col < game.cols; col++) {
+            int index = row * game.cols + col;
+            if (game.board[index].is_revealed == false ||
+                game.board[index].adj_mines <= 0) {
+                continue;
+            }
+            int flag_count = 0 ;
+            int hide_count = 0 ;
+            for (int i = -1 ; i <=1; i ++) {
+                for (int j = -1 ; j <=1; j ++) {
+                    if (i == 0 && j == 0) {
+                        continue;
+                    }
+                    int neighbour_row = row + i;
+                    int neighbour_col = col +j;
+                    if (is_valid_position(game,neighbour_row,neighbour_col)) {
+                        int neigbourindex = neighbour_row * game.cols + neighbour_col;
+                        if (game.board[neigbourindex].is_flagged) {
+                            flag_count +=1;
+                        }
+                        else if (!game.board[neigbourindex].is_revealed) {
+                            hide_count +=1;
+                        }
+                    }
+                }// adjcent neihbour col end
+            }// adjcent neihbour row end
+
+            int mine_left = game.board[index].adj_mines - flag_count;  // neigbour - flagged = unflagged cells
+            if (mine_left == 0 && hide_count > 0) {
+                //finding unflaggen hidden neigbour
+                for (int i = -1 ; i <=1; i ++) {
+                    for (int j = -1 ; j <=1; j ++) {
+                        if (i == 0 && j == 0) {
+                            continue;
+                        }
+                        int neighbour_row = row + i;
+                        int neighbour_col = col +j;
+                        if (is_valid_position(game,neighbour_row,neighbour_col)) {
+                            int neigbourindex = neighbour_row * game.cols + neighbour_col;
+                            if (!game.board[neigbourindex].is_revealed
+                                && (!game.board[neigbourindex].is_flagged)) {
+                                cout << neighbour_row +1 << " " << neighbour_col +1
+                                <<" aal mines around this flag is already flggaed"<<endl;
+                                hint_found = true;
+                                return;
+                                }
+                        }
+                    }
+                }
+            }
+            if (mine_left == hide_count && hide_count > 0) {
+                //find hiiden ,unflagged neigbour
+                for (int i = -1 ; i <=1; i ++) {
+                    for (int j = -1 ; j <=1; j ++) {
+                        if (i == 0 && j == 0) {
+                            continue;
+                        }
+                        int neighbour_row = row + i;
+                        int neighbour_col = col +j;
+                        if (is_valid_position(game,neighbour_row,neighbour_col)) {
+                            int neigbourindex = neighbour_row * game.cols + neighbour_col;
+                            if (!game.board[neigbourindex].is_revealed
+                                && (!game.board[neigbourindex].is_flagged)) {
+                                cout << neighbour_row +1 << " " << neighbour_col+1
+                                <<" remaining hidden neigbours must be mines"<<endl;
+                                hint_found = true;
+                                return;
+                            }
+                        }
+                    }
+                }
+
+            }
+        }//board ka col end
+    }// board ka row end
+    if (hint_found == false) {
+        cout <<" no hint "<<endl;
+    }
+}

@@ -25,7 +25,7 @@ struct Game
     bool won;
 };
 
-// Your functions (board.cpp)
+// r  functions (board.cpp)
 void creategame(Game &game);
 void place_mine(Game &game);
 bool is_mine(const Game &game, int row, int col);
@@ -35,8 +35,9 @@ void reveal_cell(Game &game, int row, int col);
 void first_move_safety(Game &game, int row, int col);
 void flood_fill(Game &game, int row, int col);
 void check_win(Game &game);
+void give_hint(const Game &game);
 
-// Partner's functions (interface.cpp)
+// f functions (interface.cpp)
 void display_board(const Game &game, bool show_mines = false);
 void display_status(const Game &game);
 void flag_cell(Game &game, int row, int col);

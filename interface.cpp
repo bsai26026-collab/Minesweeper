@@ -211,3 +211,18 @@ void play_game(Game &game) {
     }
 
 }
+/* bro this is rija
+ *1) i have written hint function so you
+ * need to change the function in hwich you check commads
+ * add 'h' for hint it will not need row and col with it becuase
+ * hint doesnt need it agr hint hogi tou mile gi (hope you get what imtyrnna say)
+ * 2)you need to make the grid
+ *3) stats file as well becuase i dont wanna do it (very truthfull)
+ * if you do you work the only thing will be left is the music
+ * im leaving gonna do ict lab 13 now byeee
+ * its 4.46 am btw hehehe
+also very imp :
+4) display mein cout instruction like reavle quit flag and hint
+
+
+*/
