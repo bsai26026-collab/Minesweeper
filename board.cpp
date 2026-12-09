@@ -247,4 +247,4 @@ void check_win(Game &game) {
     game.game_over = true;
 }
 
-
+// lets start with hint system
