@@ -16,30 +16,34 @@ void display_board(const Game &game, bool show_mines)
     {
         cout << setw(4)<< c+1;
     }
-    cout << endl;
+    cout << '\n';
 
     for (int r = 0; r < game.rows; r++)         //for rows
     {
-        cout <<setw(4)<< r+1<<" ";
+        cout <<setw(4)<< r+1;
         for (int c = 0; c < game.cols; c++) {
             int index = r*game.cols + c;
+            char symbol;
             if (show_mines && game.board[index].has_mine){
-                cout <<setw(4)<< "* ";
+                symbol = '*';
             }
             else if (game.board[index].is_flagged){
-                cout <<setw(4)<< "F ";
+                symbol = 'F';
             }
             else if (!game.board[index].is_revealed){
-                cout <<setw(4)<< "# ";
+                symbol = '#';
             }
             else if (game.board[index].has_mine){
-                cout <<setw(4)<< "* ";
+                symbol = '*';
             }
-            else{
-                cout <<setw(4)<< game.board[index].adj_mines << " ";
+            else
+            {
+                cout <<setw(4)<< game.board[index].adj_mines ;
+                continue;
             }
+            cout <<setw(4)<< symbol;
         }
-        cout <<setw(4)<< endl;
+        cout <<'\n';
     }
 
 }
@@ -76,57 +80,57 @@ void flag_cell(Game &game, int row, int col) {
     }
     game.moves++;
 }
-bool load_test_layout(Game &game , const char *filename) {
-
-    FILE *file = fopen(filename, "r");
-    if (file == nullptr) {
-        cout<<"Can not open the test layout file"<<endl;
-        return false;
-    }
-    for (int i = 0; i < game.rows * game.cols; i++) {
-        game.board[i].has_mine = false;
-    }//to clear previous mine positions
-
-    int rows , cols ;
-    int count = 0;
-    while (true) {
-        int result = fscanf(file, "%d %d ", &rows, &cols) ;
-        if (result == EOF) {
-            break;
-        }
-        if (result != 2 ) {
-            cout<<"Invalid layout file format."<<endl;
-            fclose(file);
-            return false;
-        }
-        if (rows < 0 || rows >= game.rows || cols < 0 || cols >= game.cols) {
-            cout<<"Invalid mine coordinates."<<endl;
-            fclose(file);
-            return false;
-        }//Checking coordinates.
-        int index = rows * game.cols + cols;
-        if (game.board[index].has_mine) {
-            cout<<"Duplicate mine position."<<endl;
-            fclose(file);
-            return false;
-        }//checking duplicate.
-        game.board[index].has_mine = true;
-        count++;
-        if (count > game.total_mines) {
-            cout<<"too many mines in layout file."<<endl;
-            fclose(file);
-            return false;
-        }
-    }
-    fclose(file);
-    if (count != game.total_mines) {
-        cout<<"Incorrect number of mines in file."<<endl;
-        return false;
-    }
-    calculate_numbers(game);   //for recalculating neighbor mines
-    cout<<"Test layout loaded successfully."<<endl;
-    return true;
-}
+// bool load_test_layout(Game &game , const char *filename) {
+//
+//     FILE *file = fopen(filename, "r");
+//     if (file == nullptr) {
+//         cout<<"Can not open the test layout file"<<endl;
+//         return false;
+//     }
+//     for (int i = 0; i < game.rows * game.cols; i++) {
+//         game.board[i].has_mine = false;
+//     }//to clear previous mine positions
+//
+//     int rows , cols ;
+//     int count = 0;
+//     while (true) {
+//         int result = fscanf(file, "%d %d ", &rows, &cols) ;
+//         if (result == EOF) {
+//             break;
+//         }
+//         if (result != 2 ) {
+//             cout<<"Invalid layout file format."<<endl;
+//             fclose(file);
+//             return false;
+//         }
+//         if (rows < 0 || rows >= game.rows || cols < 0 || cols >= game.cols) {
+//             cout<<"Invalid mine coordinates."<<endl;
+//             fclose(file);
+//             return false;
+//         }//Checking coordinates.
+//         int index = rows * game.cols + cols;
+//         if (game.board[index].has_mine) {
+//             cout<<"Duplicate mine position."<<endl;
+//             fclose(file);
+//             return false;
+//         }//checking duplicate.
+//         game.board[index].has_mine = true;
+//         count++;
+//         if (count > game.total_mines) {
+//             cout<<"too many mines in layout file."<<endl;
+//             fclose(file);
+//             return false;
+//         }
+//     }
+//     fclose(file);
+//     if (count != game.total_mines) {
+//         cout<<"Incorrect number of mines in file."<<endl;
+//         return false;
+//     }
+//     calculate_numbers(game);   //for recalculating neighbor mines
+//     cout<<"Test layout loaded successfully."<<endl;
+//     return true;
+// }
 bool get_player_command(char &command, int &row, int &col)
 {
     string input;

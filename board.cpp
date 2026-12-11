@@ -173,7 +173,7 @@ void reveal_cell(Game &game, int row, int col) {
 
     game.moves ++ ;
 
-    if (is_mine(game,row,col)) {
+    if(is_mine(game,row,col)) {
 
         game.board[index].is_revealed = true;
         game.game_over = true;
@@ -182,20 +182,31 @@ void reveal_cell(Game &game, int row, int col) {
         cout <<"you hit a mine. GAME OVER!"<<endl;
         return;
     }
-    game.board[index].is_revealed = true;
+    // changing reveal cell for flood fill
+    // If the cell is empty, use flood fill.
+    if(game.board[index].adj_mines == 0) {
+        flood_fill(game,row,col);
+    }
+    //else reveal only nuber cell
+    else {
+        game.board[index].is_revealed = true;
+
+    }
     cout << " cell revealed" << endl;
+    check_win(game);// check if flood fill sai game won hoi kai nahi
 
     // check for win: every non-mine cell revealed
-    int revealed = 0;
-    for (int i = 0; i < game.rows * game.cols; i++) {
-        if (game.board[i].is_revealed && !game.board[i].has_mine)
-            revealed++;
-    }
-    if (revealed == game.rows * game.cols - game.total_mines) {
-        game.won = true;
-        game.game_over = true;
-        cout << "YOU WIN!" << endl;
-    }
+    // erasind the pervious code sinnce made af function
+    // int revealed = 0;
+    // for (int i = 0; i < game.rows * game.cols; i++) {
+    //     if (game.board[i].is_revealed && !game.board[i].has_mine)
+    //         revealed++;
+    // }
+    // if (revealed == game.rows * game.cols - game.total_mines) {
+    //     game.won = true;
+    //     game.game_over = true;
+    //     cout << "YOU WIN!" << endl;
+    // }
 
 }
 // phase 2
